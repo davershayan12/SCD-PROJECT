@@ -54,6 +54,9 @@ public class AssetViewModel extends AndroidViewModel {
     }
 
     public void loadForProject(long projectId) {
+        if (projectId == this.projectId) {
+            return; // already observing this project; survives rotation safely
+        }
         this.projectId = projectId;
         repository.observeForProject(projectId).observeForever(assets -> {
             latest = assets == null ? new ArrayList<>() : assets;

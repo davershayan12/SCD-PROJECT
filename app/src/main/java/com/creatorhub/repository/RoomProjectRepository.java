@@ -68,6 +68,6 @@ public class RoomProjectRepository implements ProjectRepository {
 
     @Override
     public List<Project> findDueBefore(long untilEpochMillis) {
-        return dao.dueBetweenStatuses(-1, untilEpochMillis);
+        return dao.dueBefore(untilEpochMillis);
     }
 }

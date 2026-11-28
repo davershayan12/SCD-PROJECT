@@ -63,11 +63,6 @@ public class ProjectTransferService {
             asset.id = 0;
         }
 
-        File exportsDir = new File(context.getCacheDir(), "exports");
-        if (!exportsDir.exists()) {
-            exportsDir.mkdirs();
-        }
-
         try (FileOutputStream fileOut = new FileOutputStream(targetZip);
              ZipOutputStream zip = new ZipOutputStream(fileOut)) {
             zip.putNextEntry(new java.util.zip.ZipEntry(SNAPSHOT_JSON));

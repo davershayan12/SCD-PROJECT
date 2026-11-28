@@ -35,7 +35,13 @@ public class ChecklistViewModel extends AndroidViewModel {
         return progress;
     }
 
+    private long loadedProjectId = -1;
+
     public void loadForProject(long projectId) {
+        if (projectId == loadedProjectId) {
+            return; // already observing this project; survives rotation safely
+        }
+        loadedProjectId = projectId;
         repository.observeForProject(projectId).observeForever(list -> {
             items.setValue(list);
             int done = 0;
