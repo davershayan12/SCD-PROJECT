@@ -275,10 +275,29 @@ public class AssetLibraryFragment extends Fragment implements AssetAdapter.Liste
     public void onFolderLongClicked(Folder folder) {
         new AlertDialog.Builder(requireContext())
                 .setTitle(folder.name)
-                .setMessage("Delete this folder? Its sub-folders and assets move to the parent view.")
-                .setPositiveButton(R.string.delete, (d, w) -> viewModel.deleteFolder(folder))
-                .setNegativeButton(android.R.string.cancel, null)
+                .setItems(new CharSequence[]{"Share folder files", "Delete folder"}, (d, w) -> {
+                    if (w == 0) {
+                        shareFolder(folder);
+                    } else {
+                        viewModel.deleteFolder(folder);
+                    }
+                })
                 .show();
+    }
+
+    /** Shares every direct asset file of the folder (ACTION_SEND_MULTIPLE). */
+    private void shareFolder(Folder folder) {
+        com.creatorhub.repository.Repositories.runAsync(() -> {
+            List<File> files = new ArrayList<>();
+            for (Asset asset : viewModel.assetsForFolder(folder.id)) {
+                File file = asset.path == null ? null : new File(asset.path);
+                if (file != null && file.exists()) {
+                    files.add(file);
+                }
+            }
+            requireActivity().runOnUiThread(() -> com.creatorhub.util.ShareHelper
+                    .shareMultiple(requireContext(), files, folder.name));
+        });
     }
 
     @Override
@@ -292,19 +311,25 @@ public class AssetLibraryFragment extends Fragment implements AssetAdapter.Liste
     public void onAssetLongClicked(Asset asset) {
         new AlertDialog.Builder(requireContext())
                 .setTitle(asset.name)
-                .setItems(new CharSequence[]{"Delete", "Change tag", "Move to root", "Attach to a shot"},
+                .setItems(new CharSequence[]{"Share", "Delete", "Change tag", "Move to root", "Attach to a shot"},
                         (dialog, which) -> {
                             switch (which) {
                                 case 0:
-                                    viewModel.delete(asset);
+                                    if (asset.path != null) {
+                                        com.creatorhub.util.ShareHelper.shareSingle(requireContext(),
+                                                new File(asset.path), asset.name);
+                                    }
                                     break;
                                 case 1:
-                                    showTagPicker(asset);
+                                    viewModel.delete(asset);
                                     break;
                                 case 2:
-                                    viewModel.moveToFolder(asset, null);
+                                    showTagPicker(asset);
                                     break;
                                 case 3:
+                                    viewModel.moveToFolder(asset, null);
+                                    break;
+                                case 4:
                                     showShotPicker(asset);
                                     break;
                             }

@@ -37,6 +37,23 @@ public final class AppRepositories {
         return instance;
     }
 
+    /** Test hook: point the container at an in-memory database instance. */
+    static void setInstance(AppDatabase db) {
+        instance = new AppRepositories(db);
+    }
+
+    /** Test hook: forget the container so the next get() rebuilds it. */
+    static void reset() {
+        instance = null;
+    }
+
+    private AppRepositories(AppDatabase db) {
+        this.projectRepository = RoomProjectRepository.create(db);
+        this.shotRepository = RoomShotRepository.create(db);
+        this.checklistRepository = RoomChecklistRepository.create(db);
+        this.assetRepository = RoomAssetRepository.create(db);
+    }
+
     public ProjectRepository projects() {
         return projectRepository;
     }
