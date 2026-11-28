@@ -173,6 +173,20 @@ public class AssetViewModel extends AndroidViewModel {
         });
     }
 
+    /** Assets directly inside one folder; call off the main thread. */
+    public List<Asset> assetsForFolder(Long folderId) {
+        List<Asset> result = new ArrayList<>();
+        for (Asset asset : repository.getForProject(projectId)) {
+            boolean match = folderId == null
+                    ? asset.folderId == null
+                    : folderId.equals(asset.folderId);
+            if (match) {
+                result.add(asset);
+            }
+        }
+        return result;
+    }
+
     public void deleteFolder(Folder folder) {
         Repositories.runAsync(() -> repository.deleteFolder(folder));
     }
