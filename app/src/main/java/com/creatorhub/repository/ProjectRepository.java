@@ -27,5 +27,6 @@ public interface ProjectRepository {
 
     void saveScriptNotes(long projectId, String notes);
 
+    /** All projects whose deadline is on or before {@code untilEpochMillis}. */
     List<Project> findDueBefore(long untilEpochMillis);
 }

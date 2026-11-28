@@ -35,8 +35,8 @@ public interface ProjectDao {
     @Query("SELECT * FROM projects WHERE id = :id")
     LiveData<Project> getByIdLive(long id);
 
-    @Query("SELECT * FROM projects WHERE status = :statusOrdinal AND deadline IS NOT NULL AND deadline <= :until ORDER BY deadline ASC")
-    List<Project> dueBetweenStatuses(int statusOrdinal, long until);
+    @Query("SELECT * FROM projects WHERE deadline IS NOT NULL AND deadline <= :until ORDER BY deadline ASC")
+    List<Project> dueBefore(long until);
 
     @Query("UPDATE projects SET script_notes = :notes, updated_at = :now WHERE id = :projectId")
     void saveScriptNotes(long projectId, String notes, long now);

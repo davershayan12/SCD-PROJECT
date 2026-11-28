@@ -33,8 +33,8 @@ public class StoryboardFragment extends Fragment implements StoryboardAdapter.Li
     private StoryboardAdapter adapter;
     private TextView emptyView;
     private TextView runtimeView;
-    private androidx.appcompat.widget.ImageButton undoButton;
-    private androidx.appcompat.widget.ImageButton redoButton;
+    private android.widget.ImageButton undoButton;
+    private android.widget.ImageButton redoButton;
 
     public static StoryboardFragment newInstance(long projectId) {
         StoryboardFragment fragment = new StoryboardFragment();

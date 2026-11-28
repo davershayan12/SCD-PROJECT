@@ -38,12 +38,12 @@ public final class AppRepositories {
     }
 
     /** Test hook: point the container at an in-memory database instance. */
-    static void setInstance(AppDatabase db) {
+    public static void setInstance(AppDatabase db) {
         instance = new AppRepositories(db);
     }
 
     /** Test hook: forget the container so the next get() rebuilds it. */
-    static void reset() {
+    public static void reset() {
         instance = null;
     }
 
