@@ -30,6 +30,7 @@ public class ProjectEditActivity extends AppCompatActivity {
     private TextInputEditText deadlineInput;
     private Long deadline;
     private Long editingProjectId;
+    private String templateType = "YouTube";
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -42,6 +43,10 @@ public class ProjectEditActivity extends AppCompatActivity {
         deadlineInput = findViewById(R.id.inputDeadline);
 
         deadlineInput.setOnClickListener(v -> pickDate());
+
+        findViewById(R.id.btnTemplateYouTube).setOnClickListener(v -> templateType = "YouTube");
+        findViewById(R.id.btnTemplateReels).setOnClickListener(v -> templateType = "Reels");
+        findViewById(R.id.btnTemplateShortFilm).setOnClickListener(v -> templateType = "Short film");
 
         editingProjectId = getIntent().hasExtra(EXTRA_PROJECT_ID)
                 ? getIntent().getLongExtra(EXTRA_PROJECT_ID, -1) : null;
@@ -106,7 +111,7 @@ public class ProjectEditActivity extends AppCompatActivity {
                     finish();
                 });
             } else {
-                viewModel.create(builder.build());
+                viewModel.createWithTemplate(builder.build(), templateType);
                 Toast.makeText(this, R.string.new_project, Toast.LENGTH_SHORT).show();
                 finish();
             }

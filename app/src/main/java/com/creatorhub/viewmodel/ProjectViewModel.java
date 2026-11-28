@@ -65,6 +65,16 @@ public class ProjectViewModel extends AndroidViewModel {
         Repositories.runAsync(() -> repository.insert(project));
     }
 
+    /**
+     * Creates a project together with the shots and checklist its template
+     * generates (Phase 3).
+     */
+    public void createWithTemplate(Project project, String templateType) {
+        AppRepositories repos = AppRepositories.get(getApplication());
+        Repositories.runAsync(() -> new com.creatorhub.repository.TemplateProjectService(
+                repository, repos.shots(), repos.checklist()).createFromTemplate(project, templateType));
+    }
+
     public void update(Project project) {
         Repositories.runAsync(() -> repository.update(project));
     }
