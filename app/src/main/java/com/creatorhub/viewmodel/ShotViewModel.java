@@ -21,6 +21,10 @@ public class ShotViewModel extends AndroidViewModel {
     private final MutableLiveData<List<Shot>> shots = new MutableLiveData<>();
     private final MutableLiveData<Long> projectId = new MutableLiveData<>();
 
+    /** Undo/redo for storyboard edits (Command pattern, Phase 7). */
+    private final com.creatorhub.pattern.command.CommandHistory history =
+            new com.creatorhub.pattern.command.CommandHistory();
+
     public ShotViewModel(Application application) {
         super(application);
         repository = AppRepositories.get(application).shots();
@@ -28,6 +32,44 @@ public class ShotViewModel extends AndroidViewModel {
 
     public LiveData<List<Shot>> shots() {
         return shots;
+    }
+
+    public com.creatorhub.pattern.command.CommandHistory history() {
+        return history;
+    }
+
+    public void reorderWithUndo(int from, int to) {
+        history.execute(new com.creatorhub.pattern.command.ReorderCommand(this, from, to));
+    }
+
+    public void deleteWithUndo(Shot shot, int position) {
+        history.execute(new com.creatorhub.pattern.command.DeleteFrameCommand(this, shot, position));
+    }
+
+    public boolean undo() {
+        return history.undo();
+    }
+
+    public boolean redo() {
+        return history.redo();
+    }
+
+    /** Restores a deleted shot at its old position (used by undo). */
+    public void restore(Shot shot, int position) {
+        Repositories.runAsync(() -> {
+            Shot copy = new Shot();
+            copy.projectId = shot.projectId;
+            copy.orderIndex = Math.max(0, position);
+            copy.description = shot.description;
+            copy.cameraAngle = shot.cameraAngle;
+            copy.location = shot.location;
+            copy.done = shot.done;
+            copy.durationSec = shot.durationSec;
+            copy.caption = shot.caption;
+            copy.imagePath = shot.imagePath;
+            repository.insert(copy);
+            applyOrder(shot.projectId, repository.getForProject(shot.projectId));
+        });
     }
 
     public void loadForProject(long id) {
