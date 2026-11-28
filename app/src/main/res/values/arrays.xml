@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string-array name="detail_tabs">
+        <item>@string/tab_script</item>
+        <item>@string/tab_shots</item>
+        <item>@string/tab_checklist</item>
+        <item>@string/tab_assets</item>
+        <item>@string/tab_storyboard</item>
+    </string-array>
+</resources>
