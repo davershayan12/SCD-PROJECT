@@ -111,16 +111,25 @@ public class AssetLibraryFragment extends Fragment implements AssetAdapter.Liste
         list.setAdapter(adapter);
         setListMode(true);
 
-        // Grid / list toggle: same adapter, two layouts.
+        // Grid / list toggle: same adapter, two layouts (remembered setting).
         ImageView toggle = view.findViewById(R.id.buttonViewToggle);
+        boolean startAsGrid = com.creatorhub.util.SettingsUtil
+                .defaultLibraryView(requireContext()) == 1;
+        applyViewMode(startAsGrid ? AssetAdapter.VIEW_GRID : AssetAdapter.VIEW_LIST, toggle);
         toggle.setOnClickListener(v -> {
             int next = adapter.getViewMode() == AssetAdapter.VIEW_LIST
                     ? AssetAdapter.VIEW_GRID : AssetAdapter.VIEW_LIST;
-            adapter.setViewMode(next);
-            setListMode(next == AssetAdapter.VIEW_LIST);
-            toggle.setImageResource(next == AssetAdapter.VIEW_LIST
-                    ? R.drawable.ic_grid : R.drawable.ic_list);
+            applyViewMode(next, toggle);
+            com.creatorhub.util.SettingsUtil.setDefaultLibraryView(requireContext(),
+                    next == AssetAdapter.VIEW_GRID ? 1 : 0);
         });
+    }
+
+    private void applyViewMode(int mode, ImageView toggle) {
+        adapter.setViewMode(mode);
+        setListMode(mode == AssetAdapter.VIEW_LIST);
+        toggle.setImageResource(mode == AssetAdapter.VIEW_LIST
+                ? R.drawable.ic_grid : R.drawable.ic_list);
 
         view.findViewById(R.id.buttonFilter).setOnClickListener(this::showFilterMenu);
         view.findViewById(R.id.buttonSort).setOnClickListener(this::showSortMenu);
