@@ -26,6 +26,9 @@ public interface FolderDao {
     @Query("SELECT * FROM folders WHERE project_id = :projectId ORDER BY name ASC")
     List<Folder> getForProject(long projectId);
 
+    @Query("SELECT * FROM folders WHERE project_id = :projectId ORDER BY name ASC")
+    LiveData<List<Folder>> getForProjectLive(long projectId);
+
     @Query("SELECT * FROM folders WHERE project_id = :projectId AND parent_id IS :parentId ORDER BY name ASC")
     List<Folder> getChildren(long projectId, Long parentId);
 

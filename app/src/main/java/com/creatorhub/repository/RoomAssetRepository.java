@@ -66,6 +66,11 @@ public class RoomAssetRepository implements AssetRepository {
     }
 
     @Override
+    public LiveData<List<Folder>> observeFolders(long projectId) {
+        return folderDao.getForProjectLive(projectId);
+    }
+
+    @Override
     public List<Folder> getChildren(long projectId, Long parentId) {
         return folderDao.getChildren(projectId, parentId);
     }

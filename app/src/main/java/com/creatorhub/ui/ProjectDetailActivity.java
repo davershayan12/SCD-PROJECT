@@ -67,14 +67,16 @@ public class ProjectDetailActivity extends AppCompatActivity {
                     return ScriptFragment.newInstance(projectId);
                 case 1:
                     return ShotListFragment.newInstance(projectId);
-                default:
+                case 2:
                     return ChecklistFragment.newInstance(projectId);
+                default:
+                    return com.creatorhub.ui.assets.AssetLibraryFragment.newInstance(projectId);
             }
         }
 
         @Override
         public int getItemCount() {
-            return 3;
+            return 4;
         }
     }
 }
