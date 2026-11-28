@@ -26,6 +26,8 @@ public interface AssetRepository {
 
     List<Folder> getFolders(long projectId);
 
+    LiveData<List<Folder>> observeFolders(long projectId);
+
     List<Folder> getChildren(long projectId, Long parentId);
 
     Folder getFolder(long folderId);
