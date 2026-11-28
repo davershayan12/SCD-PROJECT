@@ -9,6 +9,7 @@ import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 
 import com.creatorhub.R;
+import com.creatorhub.data.model.Project;
 import com.creatorhub.data.model.Status;
 import com.creatorhub.viewmodel.ProjectViewModel;
 import com.google.android.material.tabs.TabLayout;
