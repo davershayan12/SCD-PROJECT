@@ -79,6 +79,11 @@ public class ProjectViewModel extends AndroidViewModel {
         Repositories.runAsync(() -> repository.update(project));
     }
 
+    /** Auto-save for the script notes tab. */
+    public void saveScriptNotes(long projectId, String notes) {
+        Repositories.runAsync(() -> repository.saveScriptNotes(projectId, notes));
+    }
+
     public void delete(Project project) {
         Repositories.runAsync(() -> repository.delete(project));
     }
