@@ -29,8 +29,13 @@ public class ProjectViewModel extends AndroidViewModel {
     private final MediatorLiveData<List<Project>> visibleProjects = new MediatorLiveData<>();
 
     public ProjectViewModel(Application application) {
+        this(application, AppRepositories.get(application).projects());
+    }
+
+    /** Test-friendly constructor with an injected repository. */
+    ProjectViewModel(Application application, ProjectRepository repository) {
         super(application);
-        repository = AppRepositories.get(application).projects();
+        this.repository = repository;
         allProjects = repository.observeAll();
         visibleProjects.addSource(allProjects, visibleProjects::setValue);
     }

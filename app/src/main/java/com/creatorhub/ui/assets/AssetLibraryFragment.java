@@ -133,6 +133,7 @@ public class AssetLibraryFragment extends Fragment implements AssetAdapter.Liste
 
         view.findViewById(R.id.buttonFilter).setOnClickListener(this::showFilterMenu);
         view.findViewById(R.id.buttonSort).setOnClickListener(this::showSortMenu);
+        view.findViewById(R.id.buttonNewFolder).setOnClickListener(v -> showFolderDialog());
 
         view.findViewById(R.id.buttonImportCamera).setOnClickListener(v -> {
             if (ContextCompat.checkSelfPermission(requireContext(), Manifest.permission.CAMERA)
@@ -271,6 +272,24 @@ public class AssetLibraryFragment extends Fragment implements AssetAdapter.Liste
             return true;
         });
         menu.show();
+    }
+
+    /** Creates a folder inside the current folder (Composite). */
+    private void showFolderDialog() {
+        View dialogView = LayoutInflater.from(requireContext())
+                .inflate(R.layout.dialog_add_folder, null, false);
+        TextInputEditText input = dialogView.findViewById(R.id.inputFolderName);
+        new AlertDialog.Builder(requireContext())
+                .setTitle(R.string.add_folder)
+                .setView(dialogView)
+                .setPositiveButton(android.R.string.ok, (d, w) -> {
+                    String name = input.getText() == null ? "" : input.getText().toString();
+                    if (!name.trim().isEmpty()) {
+                        viewModel.createFolder(name.trim());
+                    }
+                })
+                .setNegativeButton(android.R.string.cancel, null)
+                .show();
     }
 
     // ---- AssetAdapter.Listener ----
