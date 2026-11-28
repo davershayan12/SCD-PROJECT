@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<paths>
+    <!-- App-private files copied from pickers / camera (Phase 5) -->
+    <files-path name="assets" path="assets/" />
+    <!-- Temporary zips created for project export (Phase 6) -->
+    <cache-path name="exports" path="exports/" />
+    <files-path name="exports" path="exports/" />
+</paths>
