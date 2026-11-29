@@ -104,6 +104,7 @@ public class ShotEditActivity extends AppCompatActivity {
         } catch (NumberFormatException e) {
             duration = 5;
         }
+        final int durationSec = duration;
 
         if (editingShotId != null) {
             viewModel.loadShot(editingShotId, shot -> {
@@ -114,7 +115,7 @@ public class ShotEditActivity extends AppCompatActivity {
                 shot.cameraAngle = text(angleInput);
                 shot.location = text(locationInput);
                 shot.caption = text(captionInput);
-                shot.durationSec = duration;
+                shot.durationSec = durationSec;
                 if (capturedImagePath != null) {
                     shot.imagePath = capturedImagePath;
                 }

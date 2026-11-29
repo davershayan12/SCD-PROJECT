@@ -4,6 +4,7 @@ import android.app.Application;
 
 import androidx.lifecycle.AndroidViewModel;
 import androidx.lifecycle.LiveData;
+import androidx.lifecycle.MediatorLiveData;
 import androidx.lifecycle.MutableLiveData;
 
 import com.creatorhub.data.model.Shot;
@@ -18,7 +19,8 @@ import java.util.List;
 public class ShotViewModel extends AndroidViewModel {
 
     private final ShotRepository repository;
-    private final MutableLiveData<List<Shot>> shots = new MutableLiveData<>();
+    private final MediatorLiveData<List<Shot>> shots = new MediatorLiveData<>();
+    private LiveData<List<Shot>> source;
     private final MutableLiveData<Long> projectId = new MutableLiveData<>();
 
     /** Undo/redo for storyboard edits (Command pattern, Phase 7). */
@@ -74,9 +76,12 @@ public class ShotViewModel extends AndroidViewModel {
 
     public void loadForProject(long id) {
         projectId.setValue(id);
-        shots.removeSource(shots);
+        if (source != null) {
+            shots.removeSource(source);
+        }
         // Observe the database so list, storyboard and runtime stay in sync.
-        shots.addSource(repository.observeForProject(id), shots::setValue);
+        source = repository.observeForProject(id);
+        shots.addSource(source, shots::setValue);
     }
 
     /** One-shot read with the result delivered on the main thread. */

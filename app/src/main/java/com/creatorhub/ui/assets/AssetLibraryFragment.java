@@ -123,13 +123,6 @@ public class AssetLibraryFragment extends Fragment implements AssetAdapter.Liste
             com.creatorhub.util.SettingsUtil.setDefaultLibraryView(requireContext(),
                     next == AssetAdapter.VIEW_GRID ? 1 : 0);
         });
-    }
-
-    private void applyViewMode(int mode, ImageView toggle) {
-        adapter.setViewMode(mode);
-        setListMode(mode == AssetAdapter.VIEW_LIST);
-        toggle.setImageResource(mode == AssetAdapter.VIEW_LIST
-                ? R.drawable.ic_grid : R.drawable.ic_list);
 
         view.findViewById(R.id.buttonFilter).setOnClickListener(this::showFilterMenu);
         view.findViewById(R.id.buttonSort).setOnClickListener(this::showSortMenu);
@@ -189,6 +182,13 @@ public class AssetLibraryFragment extends Fragment implements AssetAdapter.Liste
                 breadcrumb.setText(folderId == null
                         ? getString(R.string.tab_assets) + " · root"
                         : getString(R.string.tab_assets) + " · inside folder"));
+    }
+
+    private void applyViewMode(int mode, ImageView toggle) {
+        adapter.setViewMode(mode);
+        setListMode(mode == AssetAdapter.VIEW_LIST);
+        toggle.setImageResource(mode == AssetAdapter.VIEW_LIST
+                ? R.drawable.ic_grid : R.drawable.ic_list);
     }
 
     private void submitAll(List<Asset> assets) {
